@@ -10,7 +10,7 @@ Checked afterwards, of 10080 credential(s): 95 done, 0 resumed, 9985 lost.
 Only every 101st credential was taken past issuance in this run, so 9980 of the credentials counted as lost were never shown to the verifier, and reconciliation counts them lost whether or not their issuance succeeded (the Warnings section lists any stage that failed); the other 5 were taken through the whole lifecycle and lost.
 There is 1 warning, listed at the end.
 
-Durations are rounded to three significant figures; the run's `report.json` keeps them in nanoseconds. [Reading a run report](https://bakobo.github.io/keri-bench/reading-a-report/) explains each section.
+Durations are rounded to three significant figures; the run's `report.json` keeps them in nanoseconds. [Reading a run report](https://keri-foundation.github.io/keri-bench/reading-a-report/) explains each section.
 
 ## Provenance
 
