@@ -33,7 +33,7 @@ keri-bench is a measurement harness that an operator runs on a machine they cont
 
 Examples of what we want to hear about: a scenario, timeline or provenance file that makes the harness run code or write outside its output directory; a committed result that makes the site publish active content; a workflow that exposes a token or runs untrusted code with write permissions.
 
-What is not ours: the stacks keri-bench measures. A vulnerability in one of them belongs to that project, even when keri-bench is how you noticed it: keripy's to [WebOfTrust/keripy](https://github.com/WebOfTrust/keripy), the Registrar's to [bakobo/witness](https://github.com/bakobo/witness), and imbu's or heti's, which are not public, to `security@bakobo.com`. A slow, failing or lost credential in a published result is a measurement, not a vulnerability in the harness.
+What is not ours: the stacks keri-bench measures. A vulnerability in one of them belongs to that project, even when keri-bench is how you noticed it; keripy's goes to [WebOfTrust/keripy](https://github.com/WebOfTrust/keripy). A slow, failing or lost credential in a published result is a measurement, not a vulnerability in the harness.
 
 A vulnerability in a dependency should go to that project, not to us. If you are not sure which side of the line something falls on, report it here and we will route it — that is our job, not yours.
 
