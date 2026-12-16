@@ -1,6 +1,9 @@
 # keri-bench
 
 [![CI](https://github.com/keri-foundation/keri-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/keri-foundation/keri-bench/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/keri-foundation/keri-bench/actions/workflows/codeql.yml/badge.svg)](https://github.com/keri-foundation/keri-bench/actions/workflows/codeql.yml)
+[![Pages](https://github.com/keri-foundation/keri-bench/actions/workflows/pages.yml/badge.svg)](https://github.com/keri-foundation/keri-bench/actions/workflows/pages.yml)
+[![Stacks](https://github.com/keri-foundation/keri-bench/actions/workflows/stacks.yml/badge.svg)](https://github.com/keri-foundation/keri-bench/actions/workflows/stacks.yml)
 
 A measurement instrument for end-to-end KERI+ACDC issuance on any implementation: the State of Utah's KERI-006 (load and soak tests covering throughput, persistence, concurrency, restart recovery, witnessing, TEL replay and wallet delivery). It drives a stack open-loop through per-role adapters, puts a fault proxy in front of every link, and writes a raw timeline from which every reported number can be recomputed. Why it is built this way is in [`this.i`](this.i); what it measures and how its own correctness is tested is in [`docs/test-plan.md`](docs/test-plan.md).
 
