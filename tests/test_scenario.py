@@ -135,8 +135,7 @@ def test_a_bad_scenario_is_refused_with_a_code(tmp_path, text, code):
 
 
 def test_an_oversized_scenario_is_refused_before_it_is_parsed(tmp_path, monkeypatch):
-    import keri_bench.scenario as scenario
-    monkeypatch.setattr(scenario, "MAX_BYTES", 10)
+    monkeypatch.setattr("keri_bench.scenario.MAX_BYTES", 10)
     with pytest.raises(BenchError) as refused:
         load_scenario(write(tmp_path, GOOD))
     assert refused.value.code == "e.input.range.scenario.size.f"
@@ -145,7 +144,8 @@ def test_an_oversized_scenario_is_refused_before_it_is_parsed(tmp_path, monkeypa
 def test_a_soak_stop_rule_is_read_when_present(tmp_path):
     scenario = load_scenario(write(tmp_path, GOOD + "\n[stop]\ncredentials = 1000\n"))
     assert scenario.stop.credentials == 1000
-    assert load_scenario(write(tmp_path, GOOD)).stop is None
+    unbounded = load_scenario(write(tmp_path, GOOD))
+    assert unbounded.stop is None
 
 
 SOAK = "\n[soak]\nbucket = 50\nper_credentials = 1000\nsample_s = 5.0\n"
@@ -191,7 +191,8 @@ def test_a_lifecycle_sample_is_read_when_present(tmp_path):
     """this.i 8654nxrl: every Nth credential runs the later stages; without the table, all do."""
     sampled = load_scenario(write(tmp_path, GOOD + "\n[lifecycle]\nfull_every = 101\n"))
     assert sampled.lifecycle.full_every == 101
-    assert load_scenario(write(tmp_path, GOOD)).lifecycle is None
+    unsampled = load_scenario(write(tmp_path, GOOD))
+    assert unsampled.lifecycle is None
 
 
 @pytest.mark.parametrize("table, code", [
@@ -211,4 +212,5 @@ def test_a_scenario_that_never_revokes_needs_no_recognition_rule(tmp_path):
     text = replace('stages = ["issue", "deliver", "present", "verify", "revoke"]',
                    'stages = ["issue"]').replace("[recognition]\npoll_ms = 20.0\n"
                                                  "stable_polls = 3\n", "")
-    assert load_scenario(write(tmp_path, text)).recognition is None
+    never_revokes = load_scenario(write(tmp_path, text))
+    assert never_revokes.recognition is None
