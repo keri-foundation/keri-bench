@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from keri_bench import contract
-from keri_bench.adapters.base import Adapter, Declaration, Observation
+from keri_bench.adapters.base import Adapter, Declaration
 from keri_bench.knobs import KnobSchema
 from keri_bench.scenario import load_scenario
 from keri_bench.synthetic.adapters import SyntheticIssuer
