@@ -18,7 +18,6 @@ from collections import defaultdict
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
 
 from . import clocks, provenance, report
 from .adapters import registry
@@ -463,7 +462,6 @@ class Run:
         cpu_before = resource.getrusage(resource.RUSAGE_SELF)
         self.host_load = {"before": provenance.load_average()}
         load = self.plan.scenario.load
-        reconciliation, components, cost, census = None, {}, {}, {}
         try:
             await self._bring_up()
             for fault in self.plan.scenario.faults:
@@ -506,7 +504,7 @@ class Run:
                 await asyncio.wait_for(asyncio.gather(*self.tasks, return_exceptions=True),
                                        load.drain_s)
             except TimeoutError:
-                pass
+                pass  # the stragglers are counted as incomplete, as said above
             for fault, outcome in zip(self.plan.scenario.faults,
                                       await asyncio.gather(*faults, return_exceptions=True)):
                 if isinstance(outcome, Exception):

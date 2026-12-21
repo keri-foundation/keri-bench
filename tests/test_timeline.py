@@ -119,8 +119,7 @@ def test_a_non_object_event_line_is_refused(tmp_path):
 
 
 def test_an_oversized_line_is_refused_before_it_is_parsed(tmp_path, monkeypatch):
-    import keri_bench.timeline as timeline
-    monkeypatch.setattr(timeline, "MAX_LINE", 64)
+    monkeypatch.setattr("keri_bench.timeline.MAX_LINE", 64)
     path = tmp_path / "timeline.jsonl"
     path.write_text(json.dumps({"timeline_schema": 1, "vocabulary_version": 1,
                                 "harness_commit": "x" * 100, "harness_clock": CLOCK}) + "\n")

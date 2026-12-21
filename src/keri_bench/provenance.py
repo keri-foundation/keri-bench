@@ -36,7 +36,7 @@ def cpu_model(path: Path = CPUINFO) -> str:
             if line.startswith("model name"):
                 return line.split(":", 1)[1].strip()
     except OSError:
-        pass
+        pass  # no /proc on this host: the CPU model is reported as unknown
     return "unknown"
 
 
@@ -46,7 +46,7 @@ def memory_bytes(path: Path = MEMINFO) -> int | None:
             if line.startswith("MemTotal:"):
                 return int(line.split()[1]) * 1024
     except OSError:
-        pass
+        pass  # no /proc on this host: memory is reported as unmeasured
     return None
 
 
