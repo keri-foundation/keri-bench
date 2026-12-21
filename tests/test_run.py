@@ -153,10 +153,10 @@ async def test_faults_are_scheduled_recorded_and_survived(tmp_path):
     faults = "\n".join([
         '[[faults]]\nkind = "crash"\ntarget = "issuer"\nat_s = 0.3\nduration_s = 0.1\n',
         '[[faults]]\nkind = "partition"\ntarget = "holder.api"\nat_s = 0.2\nduration_s = 0.3\n',
-        '[[faults]]\nkind = "delay"\ntarget = "verifier.api"\nat_s = 0.1\nduration_s = 0.5\n'
-        'delay_ms = 20.0\n',
-        '[[faults]]\nkind = "duplicate"\ntarget = "state_distribution.api"\nat_s = 0.0\n'
-        'duration_s = 1.0\n',
+        ('[[faults]]\nkind = "delay"\ntarget = "verifier.api"\nat_s = 0.1\nduration_s = 0.5\n'
+         'delay_ms = 20.0\n'),
+        ('[[faults]]\nkind = "duplicate"\ntarget = "state_distribution.api"\nat_s = 0.0\n'
+         'duration_s = 1.0\n'),
     ])
     plan = load(tmp_path, scenario(stages='["issue", "deliver", "present", "verify"]',
                                    faults=faults))
