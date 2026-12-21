@@ -64,8 +64,8 @@ def test_a_sweep_takes_a_number_of_attempts(tmp_path, capsys, monkeypatch):
 
 
 def test_a_refused_scenario_exits_2_with_its_code(tmp_path, capsys):
-    assert cli.main(["run", str(write(tmp_path, "scenario_schema = 7")), "--out",
-                     str(tmp_path)]) == 2
+    code = cli.main(["run", str(write(tmp_path, "scenario_schema = 7")), "--out", str(tmp_path)])
+    assert code == 2
     assert "e.feature.unsupported.scenario.schema.f" in capsys.readouterr().err
 
 

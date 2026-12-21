@@ -11,11 +11,9 @@ location records name, which this module fronts with the proxy, so those do pass
 from __future__ import annotations
 
 import asyncio
-import base64
 import dataclasses
 import json
 import secrets
-import socket
 import sys
 from collections.abc import Mapping
 from typing import Any

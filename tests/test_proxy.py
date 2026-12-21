@@ -77,7 +77,7 @@ class Peer:
                 if await self.routes.get(path, respond(OK))(writer):
                     return
         except (asyncio.IncompleteReadError, ConnectionError):
-            pass
+            pass  # the client hung up mid-request; the fake upstream just closes its side
         finally:
             writer.close()
 

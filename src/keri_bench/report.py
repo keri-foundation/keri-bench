@@ -577,10 +577,10 @@ def _census(record: dict) -> tuple[Any, str | None]:
 
 def _census_md(census: Any) -> list[str]:
     if census == NOT_MEASURED:
-        return ["The signer census is not measured: no adapter in this run signs through an "
-                "external signer it can count.", ""]
-    lines = ["| role | signer | operations | signed responses | other signatures | per "
-             "issuance | latency median | rate |", "|---|---|---|---|---|---|---|---|"]
+        return [("The signer census is not measured: no adapter in this run signs through an "
+                 "external signer it can count."), ""]
+    lines = [("| role | signer | operations | signed responses | other signatures | per "
+              "issuance | latency median | rate |"), "|---|---|---|---|---|---|---|---|"]
     for role, section in census.items():
         if role == "ok":
             continue
@@ -675,8 +675,8 @@ def _drift_md(out: dict) -> list[str]:
                              f"{fit['n']} |")
             else:
                 lines.append(f"| {quantile} | {unit} | not measured: {fit['reason']} | | | |")
-    lines += ["", "| store credentials | elapsed s | store bytes | completed | missing | p50 "
-              "| p99 |", "|---|---|---|---|---|---|---|"]
+    lines += ["", ("| store credentials | elapsed s | store bytes | completed | missing | p50 "
+                   "| p99 |"), "|---|---|---|---|---|---|---|"]
     for b in out["buckets"]:
         lines.append(f"| {b['store_credentials']} | {b['elapsed_s']} | {b['store_bytes']} | "
                      f"{b['credentials']} | {b['missing']} | {_ns(b['p50_ns'])} | "
@@ -908,8 +908,8 @@ def _summary_md(report: dict) -> list[str]:
 
 
 def _interval_table(rows: Iterable[tuple[str, dict]]) -> list[str]:
-    lines = ["| interval | n | missing | not measured | resolution | p50 | p90 | p99 | p99.9 "
-             "| max |", "|---|---|---|---|---|---|---|---|---|---|"]
+    lines = [("| interval | n | missing | not measured | resolution | p50 | p90 | p99 | p99.9 "
+              "| max |"), "|---|---|---|---|---|---|---|---|---|---|"]
     for key, entry in rows:
         if entry["measured"]:
             values = " | ".join(_ns(entry[k]) for k in ("p50", "p90", "p99", "p99.9", "max"))
@@ -947,8 +947,8 @@ def _censored_md(incomplete: dict) -> list[str]:
              f"measure end; their latency is censored at the window's end.", ""]
     latency = incomplete["latency"]
     if latency.get("measured") is False:
-        return lines + ["The censored latency is not measured: no sample could be placed on "
-                        "the harness clock.", ""]
+        return lines + [("The censored latency is not measured: no sample could be placed on "
+                         "the harness clock."), ""]
     for key in ("p50", "p90", "p99", "p99.9", "max"):
         quoted = latency[key]
         mark = " (lower bound)" if quoted["lower_bound"] else ""
